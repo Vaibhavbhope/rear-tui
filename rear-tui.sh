@@ -33,8 +33,6 @@ ensure_rear_installed() {
     fi
 }
 
-ensure_rear_installed
-
 OUTCONF="/etc/rear/rear-tui.conf"
 
 ####################### ensure config file exists ##################
@@ -46,8 +44,6 @@ ensure_config_file() {
         } > "$OUTCONF"
     fi
 }
-
-ensure_config_file
 
 show_config_saved() {
     local category="$1"
@@ -400,6 +396,9 @@ view_configuration() {
 # Ensure dependencies and permissions
 check_whiptail
 check_root
+
+ensure_rear_installed
+ensure_config_file
 
 # ---- Main Menu ----
 while true; do
